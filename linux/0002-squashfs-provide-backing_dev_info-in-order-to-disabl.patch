@@ -58,11 +58,9 @@ Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
  fs/squashfs/super.c | 33 +++++++++++++++++++++++++++++++++
  1 file changed, 33 insertions(+)
 
-diff --git a/fs/squashfs/super.c b/fs/squashfs/super.c
-index 88cc94be1..0ae5d44e6 100644
 --- a/fs/squashfs/super.c
 +++ b/fs/squashfs/super.c
-@@ -26,6 +26,7 @@
+@@ -29,6 +29,7 @@
  #include <linux/module.h>
  #include <linux/magic.h>
  #include <linux/xattr.h>
@@ -70,7 +68,7 @@ index 88cc94be1..0ae5d44e6 100644
  
  #include "squashfs_fs.h"
  #include "squashfs_fs_sb.h"
-@@ -64,6 +65,24 @@ static const struct squashfs_decompressor *supported_squashfs_filesystem(
+@@ -176,6 +177,24 @@
  	return decompressor;
  }
  
@@ -95,9 +93,9 @@ index 88cc94be1..0ae5d44e6 100644
  
  static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
  {
-@@ -78,6 +97,20 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 
- 	TRACE("Entered squashfs_fill_superblock\n");
+@@ -196,6 +215,20 @@
+ 		return -EINVAL;
+ 	}
  
 +	/*
 +	 * squashfs provides 'backing_dev_info' in order to disable read-ahead. For
@@ -116,6 +114,3 @@ index 88cc94be1..0ae5d44e6 100644
  	sb->s_fs_info = kzalloc(sizeof(*msblk), GFP_KERNEL);
  	if (sb->s_fs_info == NULL) {
  		ERROR("Failed to allocate squashfs_sb_info\n");
--- 
-2.25.1
-

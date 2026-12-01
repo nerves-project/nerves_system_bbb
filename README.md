@@ -16,7 +16,7 @@ and [PocketBeagle](https://beagleboard.org/pocket).
 | CPU                  | 1 GHz ARM Cortex-A8             |
 | Memory               | 512 MB DRAM                     |
 | Storage              | 4 GB eMMC Flash and MicroSD     |
-| Linux kernel         | 6.12 w/ BBB patches             |
+| Linux kernel         | 6.18                            |
 | IEx terminal         | UART `ttyS0`                    |
 | GPIO, I2C, SPI       | Yes - [Elixir Circuits](https://github.com/elixir-circuits) |
 | ADC                  | Yes                             |
@@ -183,7 +183,8 @@ system enables the universal overlay by default. See the
 See
 [beaglebone-universal-io](https://github.com/cdsteinkuehler/beaglebone-universal-io)
 for documentation. You'll see references to an RCN-built kernel. RCN is the
-initials for Robert Nelson and we use his kernel patches.
+initials for Robert Nelson. This system uses the upstream kernel, but its
+universal cape device trees come from his kernel patches.
 
 ### ADCs
 
