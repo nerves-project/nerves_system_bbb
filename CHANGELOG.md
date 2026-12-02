@@ -12,6 +12,26 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.32.0
+
+This release moves from the BeagleBoard TI kernel patch set to the upstream
+Linux kernel. Please test your hardware and any custom device trees or kernel
+configuration before deploying.
+
+* Changes
+  * The universal cape and BeagleBone Green Gateway device trees aren't in the
+    upstream kernel, so they're carried as a patch. U-Boot boots the universal
+    cape device trees by default.
+  * Remove the `CONFIG_R8712U` driver since it was removed from the upstream
+    kernel.
+  * Take the AM335x power management firmware from the `am33x-cm3` package and
+    load the wireless regulatory database from `/lib/firmware`.
+  * Projects with a custom kernel configuration need to base it on
+    `linux-6.18.defconfig` instead of `linux-6.12.defconfig`.
+
+* Package updates
+  * Linux 6.18.66 (was 6.12.34 with the TI patch set)
+
 ## v2.31.4
 
 This is an Erlang security and bug fix release.
