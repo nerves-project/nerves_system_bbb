@@ -1,4 +1,4 @@
-From c37b98fe804734e7d4d67f7e1d726d0b762a832c Mon Sep 17 00:00:00 2001
+From 086cff352a3c0c5a155ac7900fbee06bf329fa54 Mon Sep 17 00:00:00 2001
 From: Zheng Liang <zhengliang6@huawei.com>
 Date: Fri, 14 Jan 2022 14:03:31 -0800
 Subject: [PATCH] squashfs: provide backing_dev_info in order to disable
@@ -59,10 +59,10 @@ Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
  1 file changed, 33 insertions(+)
 
 diff --git a/fs/squashfs/super.c b/fs/squashfs/super.c
-index 88cc94be1..0ae5d44e6 100644
+index 494d21777..1f27feee7 100644
 --- a/fs/squashfs/super.c
 +++ b/fs/squashfs/super.c
-@@ -26,6 +26,7 @@
+@@ -29,6 +29,7 @@
  #include <linux/module.h>
  #include <linux/magic.h>
  #include <linux/xattr.h>
@@ -70,7 +70,7 @@ index 88cc94be1..0ae5d44e6 100644
  
  #include "squashfs_fs.h"
  #include "squashfs_fs_sb.h"
-@@ -64,6 +65,24 @@ static const struct squashfs_decompressor *supported_squashfs_filesystem(
+@@ -176,6 +177,24 @@ static const struct squashfs_decompressor *supported_squashfs_filesystem(
  	return decompressor;
  }
  
@@ -95,9 +95,9 @@ index 88cc94be1..0ae5d44e6 100644
  
  static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
  {
-@@ -78,6 +97,20 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 
- 	TRACE("Entered squashfs_fill_superblock\n");
+@@ -196,6 +215,20 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		return -EINVAL;
+ 	}
  
 +	/*
 +	 * squashfs provides 'backing_dev_info' in order to disable read-ahead. For
@@ -117,5 +117,5 @@ index 88cc94be1..0ae5d44e6 100644
  	if (sb->s_fs_info == NULL) {
  		ERROR("Failed to allocate squashfs_sb_info\n");
 -- 
-2.25.1
+2.53.0
 

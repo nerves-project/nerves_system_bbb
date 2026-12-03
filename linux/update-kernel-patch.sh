@@ -60,7 +60,7 @@ update_kernel_patch() {
   return 0
 }
 
-update_kernel_patch 6.12.34-ti-arm32-r12 6.12.34 0001-rcn-linux-6.12.34-ti-arm-r12.patch
+update_kernel_patch 6.12.116-bone75 6.12.116 0001-rcn-linux-6.12.116-bone75.patch
 #update_kernel_patch 5.10.168-ti-rt-r72 5.10.168 0001-rcn-linux-5.10.168-ti-rt-r72.patch
 
 echo "Updated patches. Now rebuild the linux kernel."
