@@ -12,6 +12,19 @@ follows:
    releases, and Linux kernel updates. They're also made to fix bugs and add
    features to the build infrastructure.
 
+## v2.31.5
+
+This is a Linux kernel security release. It fixes CVE-2026-98232.
+
+* Changes
+  * Remove universal device tree support. This was a side effect of the Linux
+    update which dropped related overlays. If you're using this, please file an
+    issue or PR, since it might be possible to add back.
+  * Remove old reference to memory cgroup to remove warning during boot
+
+* Package updates
+  * Linux 6.12.116
+
 ## v2.31.4
 
 This is an Erlang security and bug fix release.
